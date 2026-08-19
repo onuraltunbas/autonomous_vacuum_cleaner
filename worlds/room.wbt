@@ -1,0 +1,32 @@
+#VRML_SIM R2025a utf8
+
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/backgrounds/protos/TexturedBackground.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/objects/floors/protos/RectangleArena.proto"
+EXTERNPROTO "https://raw.githubusercontent.com/cyberbotics/webots/R2025a/projects/robots/irobot/create/protos/Create.proto"
+
+WorldInfo {
+}
+Viewpoint {
+  orientation -0.5773502691896258 0.5773502691896258 0.5773502691896258 2.0944
+  position 0.0001231731438584677 5.834446231275587e-07 19.51010089737859
+}
+TexturedBackground {
+}
+RectangleArena {
+  floorSize 5 5
+  wallThickness 0.1
+  wallHeight 2
+}
+Create {
+  hidden position_0_0 66.40237579523267
+  hidden position_0_1 83.71067340152277
+  hidden rotation_1 0 0.9999999999999999 0 3.570522723436807
+  hidden rotation_2 0 -0.9999999999999999 0 4.253920898991442
+  hidden translation_6 0.0006055572217686638 0.0007388941279971029 -2.4164282801455994e-05
+  hidden rotation_6 0.8442481945287372 -0.3789750836413877 -0.37897608369654523 1.7393139979187624
+  hidden translation_7 0.0008101626234182698 -0.0005021402734759484 5.907928774626092e-06
+  hidden rotation_7 -0.302541988601866 0.6739659700420849 0.6739719700091835 -2.554028996033711
+  translation 0.360415 -0.0303954 0.0421048
+  rotation -0.005052126907771851 -0.005036629732286173 -0.9999745538635708 1.6354549097204532
+  controller "<extern>"
+}
