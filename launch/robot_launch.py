@@ -13,11 +13,14 @@ def generate_launch_description():
         world=os.path.join(package_dir, 'worlds', 'room.wbt')
     )
 
+    with open(os.path.join(package_dir, 'resource', 'my_robot.urdf'), 'r') as infp:
+        robot_desc = infp.read()
+
     # 2. Robotun beynini (ROS 2 Sürücüsünü) başlat ve URDF kimliğini tanıt
     robot_driver = WebotsController(
         robot_name='Create', # Webots'taki şasimizin tam adı
         parameters=[
-            {'robot_description': os.path.join(package_dir, 'resource', 'my_robot.urdf')}
+            {'robot_description': robot_desc}
         ]
     )
 

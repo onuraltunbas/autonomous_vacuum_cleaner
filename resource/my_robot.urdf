@@ -1,15 +1,6 @@
 <?xml version="1.0" ?>
 <robot name="Create">
     <webots>
-        <!-- Diferansiyel Sürüş (Süpürge Mantığı) Eklentisi -->
-        <plugin type="webots_ros2_driver::Ros2DifferentialDrive">
-            <enabled>true</enabled>
-            <leftJoint>left wheel motor</leftJoint>
-            <rightJoint>right wheel motor</rightJoint>
-            <wheelBase>0.258</wheelBase>
-            <wheelRadius>0.033</wheelRadius>
-            <commandTopic>/cmd_vel</commandTopic>
-            <odometryTopic>/odom</odometryTopic>
-        </plugin>
+        <plugin type="my_robot_vacuum.my_robot_driver.MyRobotDriver" />
     </webots>
 </robot>

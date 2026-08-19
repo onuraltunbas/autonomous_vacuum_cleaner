@@ -30,7 +30,7 @@ setup(
     tests_require=['pytest'],
     entry_points={
         'console_scripts': [
-            # Buraya daha sonra python kodlarımızın adını yazacağız
+            'vacuum_teleop = my_robot_vacuum.vacuum_teleop:main',
         ],
     },
 )
