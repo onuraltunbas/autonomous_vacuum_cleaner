@@ -15,19 +15,15 @@ class MyRobotDriver:
         
         self.__target_twist = Twist()
 
-        # ROS 2 zaten başlatılmadıysa güvenli bir şekilde başlatıyoruz
-        if not rclpy.ok():
-            rclpy.init(args=None)
-            
-        self.__node = rclpy.create_node('my_robot_driver_node')
-        self.__node.create_subscription(Twist, 'cmd_vel', self.__cmd_vel_callback, 1)
+        # Webots sürücü düğümünü (webots_node) doğrudan kullanarak mutlak '/cmd_vel' konusuna abone oluyoruz.
+        # Bu sayede isim uzayı (namespace) çakışmaları önlenir ve ayrı bir node oluşturup spin_once yapmaya gerek kalmaz.
+        webots_node.create_subscription(Twist, '/cmd_vel', self.__cmd_vel_callback, 1)
 
     def __cmd_vel_callback(self, twist):
         self.__target_twist = twist
 
     def step(self):
-        rclpy.spin_once(self.__node, timeout_sec=0)
-        
+        # Webots sürücüsünün ana yürütücüsü webots_node'u spin ettirdiği için spin_once çağrısına gerek kalmadı.
         forward_speed = self.__target_twist.linear.x
         turn_speed = self.__target_twist.angular.z
         
